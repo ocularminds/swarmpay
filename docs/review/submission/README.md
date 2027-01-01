@@ -8,7 +8,7 @@ This is the third part of the requested review, after [brand and UX #39](https:/
 | --- | --- |
 | [Devpost](https://devpost.com/software/swarmpay-multi-agent-commerce-escrow) | Owner view: **SUBMITTED · 5/5 steps done**. Keep the SwarmPay name and working slug. |
 | [Public video](https://www.youtube.com/watch?v=SHIB2tTIrmc) | Playable, non-private, 115 seconds; recorded October 31. It shows the payment journey but does not visibly demonstrate an outside MCP call or exact receipt replay. |
-| [Live sandbox](https://swarm.decionis.com) | Anonymous health and fresh native PayPal/agent/receipt checks passed with the qualifications below. |
+| Hosted sandbox (offline since December 30, 2026) | Anonymous health and fresh native PayPal/agent/receipt checks passed with the qualifications below. |
 | [Public source](https://github.com/ocularminds/swarmpay) | Apache 2.0. An anonymous clone of master `2898d7a` passed setup, doctor, Docker build/start and full REST/MCP smoke. Its isolated test containers/volumes were removed afterward. |
 | Private judge access | Existing saved Devpost credentials match the dedicated buyer that signed in successfully. Its workspace and ledger were empty; the review did not create judge-account plans or payments. [Sanitized read-back](../evidence/submission/judge-access.json). |
 

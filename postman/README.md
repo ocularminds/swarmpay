@@ -2,13 +2,15 @@
 
 SwarmPay's agents work through an MCP server at `/mcp`. Postman can play that agent: connect with an agent token, read a plan, and ask to pay the caterer before delivery. AgentSafe holds the request and nothing is paid. The token acts for its organizer only and can never approve a plan.
 
+**The hosted demo is offline since December 30, 2026.** Use the local stack; the live-site steps apply only if it is restarted.
+
 **Get an agent token**
 
 Sign in to SwarmPay (for the live site, **Continue with PayPal**), open **Agents** in the workspace header and create a token. It is shown once. The same dialog lists your plan IDs and revokes tokens. An agent token cannot create another token or reach the organizer's REST API.
 
 **Option 1: Postman's MCP request (interactive)**
 
-1. In the Postman desktop app, choose **New → MCP**, select **HTTP**, and enter `https://swarm.decionis.com/mcp` (or `http://localhost:5173/mcp` locally). Postman in a web browser sends its own site's `Origin`, which SwarmPay refuses.
+1. In the Postman desktop app, choose **New → MCP**, select **HTTP**, and enter `http://localhost:5173/mcp`. Postman in a web browser sends its own site's `Origin`, which SwarmPay refuses.
 2. On **Authorization**, choose **Bearer Token** and paste the agent token. Connect: the seven tools appear. None of them approves a plan.
 3. Call `get_workflow_status` with a `workflowId` whose catering is authorized (approve the plan and authorize catering in the SwarmPay UI first).
 4. Call `request_milestone_payment` with the same `workflowId`. Before the venue confirms delivery, the answer is `"state":"ESCALATE"` and `"execution":"HELD"`, with an AgentSafe dossier. Call `get_workflow_status` again: nothing more was captured.

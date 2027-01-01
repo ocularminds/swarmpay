@@ -73,7 +73,7 @@ PAYMENT.CAPTURE.DECLINED
 
 SwarmPay calls PayPal's signature-verification API with that app's credentials and webhook ID, associates the resource with recorded payments, and uses the notification to reconcile provider state. Malformed events stop before OAuth. An unavailable verifier returns 503 for retry; an explicit failed signature returns 400. A generic test notification with an unrelated resource is refused. The current handler does not implement a complete refund or dispute lifecycle.
 
-The [Azure demo](https://swarm.decionis.com) is deployed with trusted TLS, session protection and isolated webhook routes. Its payment executor still runs in `demo` mode and returns `404 SANDBOX_ONLY` on these routes. A webhook registration can be prepared now, but successful delivery requires a separate sandbox database/environment and its configured executor. Never switch the existing demo database to sandbox mode. The local organizer UI can alternatively remain on loopback while an HTTPS ingress forwards only the webhook routes.
+**The Azure demo has been offline since December 30, 2026**, so its webhook routes cannot receive events until it is restarted. The rest of this paragraph describes the October deployment. It is deployed with trusted TLS, session protection and isolated webhook routes. Its payment executor still runs in `demo` mode and returns `404 SANDBOX_ONLY` on these routes. A webhook registration can be prepared now, but successful delivery requires a separate sandbox database/environment and its configured executor. Never switch the existing demo database to sandbox mode. The local organizer UI can alternatively remain on loopback while an HTTPS ingress forwards only the webhook routes.
 
 **Check seller readiness**
 
@@ -88,7 +88,7 @@ This opt-in command only requests an OAuth token and reads registered webhooks a
 <a id="temporary-ngrok-callbacks"></a>
 **Temporary ngrok callbacks**
 
-The Azure hostname now serves the hosted demo; ngrok remains an optional route for local sandbox testing. The web container has two listeners: the organizer UI on `WEB_PORT` and a callback-only listener on `WEBHOOK_PORT`. Defaults are 5173/5184 for the local demo and 5175/5186 for the separate sandbox. These ports bind to `127.0.0.1`; the callback listener serves only POST requests to the two webhook paths. It limits request size/rate, drops incoming organizer cookies and authorization headers, and returns 404 for UI, REST, MCP and internal command routes.
+The Azure-hosted demo is offline; use ngrok for local sandbox testing. The web container has two listeners: the organizer UI on `WEB_PORT` and a callback-only listener on `WEBHOOK_PORT`. Defaults are 5173/5184 for the local demo and 5175/5186 for the separate sandbox. These ports bind to `127.0.0.1`; the callback listener serves only POST requests to the two webhook paths. It limits request size/rate, drops incoming organizer cookies and authorization headers, and returns 404 for UI, REST, MCP and internal command routes.
 
 After starting the sandbox stack with its completed configuration, run:
 

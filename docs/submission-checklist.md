@@ -44,6 +44,6 @@ The current authority is AgentSafe's local test authority. The configured venue 
 
 ## Keep the judged service usable
 
-[The existing workflow](../.github/workflows/live.yml) runs the anonymous health check every six hours through December 15. GitHub sends failure notifications according to its existing settings; the review has not assigned an incident owner. Use the [technical operating runbook](review/technical-review.md#recovery-and-operating-requirements) for native-chain integrity, stable payment reconciliation and recovery.
+A scheduled workflow ran the anonymous health check every six hours through December 15, 2026. It was removed after judging, and the hosted demo has been offline since December 30, 2026. Use the [technical operating runbook](review/technical-review.md#recovery-and-operating-requirements) for native-chain integrity, stable payment reconciliation and recovery.
 
 The reused local journal has preserved sequence gaps. Do not erase, resequence or replace it to claim continuity. The fresh isolated restore passed independently. Keep public URLs, free judge access, sandbox resources, valid licenses, TLS, model/catalog access and operator availability through judging. Commercial Kintlo launch needs a separate owner decision, verified domain ownership and trademark clearance after checking the rules and actual results.

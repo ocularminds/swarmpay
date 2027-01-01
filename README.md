@@ -10,7 +10,7 @@ Built for the [PayPal AI Hackathon](https://paypalaihackathon.devpost.com/).
 | --- | --- |
 | **Video** | [Watch the 1:55 public sandbox demo](https://www.youtube.com/watch?v=SHIB2tTIrmc) · recorded October 31, 2026 |
 | **Devpost** | [SwarmPay project](https://devpost.com/software/swarmpay-multi-agent-commerce-escrow) · public page shows Submitted to PayPal AI Hackathon, checked November 10 |
-| **Live demo** | [swarm.decionis.com](https://swarm.decionis.com). Describe the event, then **Continue with PayPal** using the dedicated sandbox buyer in Devpost's private testing instructions. That saved login and its clean workspace were verified November 10. Payments use test money; tents to buy come from Channel3 listings, while rentals, catering and the venue are simulated. |
+| **Hosted demo** | Offline since December 30, 2026, after hackathon judging ended. Watch the video or run it locally. |
 | **Run locally** | [Three commands](#run-it-locally), no accounts needed |
 | **Your own copy** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ocularminds/swarmpay) with simulated payments, from [`render.yaml`](render.yaml). [What it deploys and costs](docs/render.md) |
 
@@ -28,7 +28,7 @@ Only a private executor holds the merchants' PayPal credentials; every payment c
 - **Webhook signature verification** per seller ([`PayPalWebhookVerifier.java`](modules/integrations/src/main/java/com/swarmpay/integrations/PayPalWebhookVerifier.java)).
 - **PayPal Java Server SDK** 2.4.0 for all Orders and Payments calls ([`PayPalPaymentProvider.java`](modules/integrations/src/main/java/com/swarmpay/integrations/PayPalPaymentProvider.java)).
 
-**Verified in the PayPal sandbox on October 28, 2026**, on the live demo:
+**Verified in the PayPal sandbox on October 28, 2026**, on the hosted demo:
 
 - Tents: $500 captured at checkout (capture `9JJ483087H808781G`) for the tents seller.
 - Catering: $900 authorized (authorization `76F230656E5431143`), held through delivery, then captured after the venue's signed receipt (capture `8LX13782L6474070M`) for the catering seller.
@@ -165,7 +165,7 @@ The [CI workflow](.github/workflows/verify.yml) runs the Java, SDK HTTP protocol
 
 ### Hosted demo
 
-`swarm.decionis.com` runs eight dedicated `swarm-pay-*` deployments in the existing `decionis` namespace of the `decionis-aks` cluster, with real Azure AI, PayPal sandbox payments, sign-up with PayPal through SwarmPay's own sandbox app, the simulated venue and a local test authority. Only the `swarm-pay-identity` service holds the PayPal login secret; the agents still have no route to PayPal. Sandbox payments use their own database and evidence volumes; the earlier simulated-payments records are preserved. Hosted access requires `SWARM_PUBLIC_ORIGIN` and `SWARM_SESSION_COOKIE_SECURE=true`, which enforce Host/Origin checks, organizer sign-in and secure cookies and disable the one-click local session. Details are linked rather than repeated here:
+**The hosted demo has been offline since December 30, 2026.** This section describes how it was deployed. `swarm.decionis.com` ran eight dedicated `swarm-pay-*` deployments in the existing `decionis` namespace of the `decionis-aks` cluster, with real Azure AI, PayPal sandbox payments, sign-up with PayPal through SwarmPay's own sandbox app, the simulated venue and a local test authority. Only the `swarm-pay-identity` service held the PayPal login secret; the agents had no route to PayPal. Sandbox payments used their own database and evidence volumes; the earlier simulated-payments records are preserved. Hosted access requires `SWARM_PUBLIC_ORIGIN` and `SWARM_SESSION_COOKIE_SECURE=true`, which enforce Host/Origin checks, organizer sign-in and secure cookies and disable the one-click local session. Details are linked rather than repeated here:
 
 - [Azure hosting runbook](docs/azure-hosting.md): CI-bound image releases, historical [sponsor-tools](infra/azure/releases/2026-10-28.sponsor-tools.json), [sandbox payment](infra/azure/releases/2026-10-28.sandbox.json) and [PayPal sign-in](infra/azure/releases/2026-10-28.paypal-sign-in.json) records, network policies, TLS, the local HTTPS rehearsal (`node demo/hosted/run.mjs`), explicit public acceptance (`demo/check-deployed.mjs`) and rollback limits. Anonymous health alone does not establish the deployed source revision or a completed checkout.
 - [Hosted AgentSafe endpoints](docs/azure-hosting.md#hosted-agentsafe-endpoints): neither candidate Decionis endpoint is verified as SwarmPay's enforcement gateway yet, so the demo discloses its local test authority.

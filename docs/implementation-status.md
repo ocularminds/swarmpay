@@ -26,7 +26,7 @@ Full sanitized records and source fingerprints live in [technical evidence](revi
 
 ## Existing public deployment
 
-[swarm.decionis.com](https://swarm.decionis.com) serves a PayPal sandbox demo with Azure OpenAI planning, simulated rental/catering catalogs and venue, Channel3 purchase listings and AgentSafe's **local test authority**. An authorization is not escrow. The venue signature authenticates its assertion; it does not independently establish physical delivery. Channel3 listings do not place retailer orders.
+The hosted demo at `swarm.decionis.com` has been offline since December 30, 2026. It served a PayPal sandbox demo with Azure OpenAI planning, simulated rental/catering catalogs and venue, Channel3 purchase listings and AgentSafe's **local test authority**. An authorization is not escrow. The venue signature authenticates its assertion; it does not independently establish physical delivery. Channel3 listings do not place retailer orders.
 
 The November 10 anonymous health check passed landing/assets, sandbox settings, anonymous/session boundaries, MCP authentication, PayPal sign-in redirect and TLS. The [fresh authenticated rehearsal](review/evidence/submission/sandbox-rehearsal.json) then verified both native PayPal SDK popup callbacks: tents captured $500, catering authorized $900, and an outside Node MCP request returned `ESCALATE / HELD` with no catering capture. The simulated venue receipt permitted the later $900 capture. Repeated MCP requests retained both capture IDs, all five payment-command IDs and the $1,400 total. The application evidence chain verified; the actual AG Studio analyst cited the matching held dossier and distinguished the later capture. The token was revoked and rejected with HTTP 401.
 

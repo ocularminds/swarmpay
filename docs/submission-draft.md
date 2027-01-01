@@ -84,7 +84,7 @@ Java 21 · Spring Boot · Spring AI MCP · React · TypeScript · Vite · Postgr
 ## Public links
 
 - [Public source and Apache-2.0 license](https://github.com/ocularminds/swarmpay)
-- [Hosted PayPal sandbox demo](https://swarm.decionis.com)
+- Hosted PayPal sandbox demo (offline since December 30, 2026)
 - [Published 115-second video](https://www.youtube.com/watch?v=SHIB2tTIrmc)
 - [Existing submitted Devpost entry](https://devpost.com/software/swarmpay-multi-agent-commerce-escrow)
 

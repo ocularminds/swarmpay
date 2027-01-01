@@ -1,6 +1,6 @@
 # Judge guide — public version
 
-Use [the live SwarmPay demo](https://swarm.decionis.com), [public source](https://github.com/ocularminds/swarmpay) and [existing public video](https://www.youtube.com/watch?v=SHIB2tTIrmc). The owner has a prepared private testing file containing the dedicated sandbox buyer credentials. They belong only in Devpost's private testing instructions.
+The hosted demo has been offline since December 30, 2026, after judging ended. Use the [public source](https://github.com/ocularminds/swarmpay) and [existing public video](https://www.youtube.com/watch?v=SHIB2tTIrmc). The owner has a prepared private testing file containing the dedicated sandbox buyer credentials. They belong only in Devpost's private testing instructions.
 
 On November 10, the saved private Devpost field was read back and matched the dedicated buyer that successfully signed in through PayPal. Its workspace and ledger were empty. No plan or payment was created in the judge account by this review. This is a dated check; judges sharing the buyer will see subsequent fictional test plans.
 
